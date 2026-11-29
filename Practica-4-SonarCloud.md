@@ -222,7 +222,7 @@ Una misma incidencia puede afectar a varias calidades, por eso las columnas suma
 | Reliability | 63 (nota E) | **58** (nota **D**) | −5 · sube de nota |
 | Maintainability | 19 (nota A) | **18** (nota A) | −1 |
 | Bugs / Vulnerabilities / Code smells | 5 / 12 / 58 | **3 / 10 / 55** | −2 / −2 / −3 |
-| Quality Gate de `main` | Failed | **Passed** | ✅ |
+| Quality Gate de `main` | Failed | **Passed** | passed |
 
 **Cuadre:** 75 − 7 corregidas en las PRs #1–#6 + 20 aparecidas al instalar dependencias − 20 que dejan de detectarse al volver a las condiciones de la línea base = **68**.
 
@@ -261,7 +261,7 @@ Además, la cobertura del frontend se sigue enviando a SonarCloud (el informe `l
 | Actions: análisis inicial (`0c8a531`) y final (`b42cba2`) en verde (7 ejecuciones en `main`, todas *success*) | passed |
 | Al menos 5 PRs fusionadas, cada una enlazada a su incidencia de SonarCloud (PRs #1–#6, todas contra `main` del fork) | passed |
 | Las 6 incidencias elegidas aparecen como CLOSED · FIXED en SonarCloud | passed |
-| Activity refleja la mejora entre el primer y el último análisis (75 → 68) | passed |
+| Activity refleja la mejora entre el primer y el último análisis (75 - 68) | passed |
 | Quality Gate de `main`: Passed (cobertura del código nuevo 84,6 %, duplicados 0 %, notas A) | passed |
 | Ningún token ni secreto propio en el repositorio (`SONAR_TOKEN` solo como `${{ secrets.SONAR_TOKEN }}`) | passed |
 
