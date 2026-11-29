@@ -32,7 +32,7 @@
 
 **Elección de la opción de configuración (paso 6 de la guía).** El repositorio contiene 5 microservicios Maven independientes (cada uno con su `pom.xml`, sin un `pom.xml` padre en la raíz) y un frontend React. Con la opción Maven (`pom.xml`) habría que configurar y analizar cada microservicio por separado y el frontend quedaría fuera. Por eso se usa la **opción C** (`sonar-project.properties` en la raíz con el scanner genérico), que analiza todo el repositorio en un único proyecto de SonarCloud. Para el código Java se compila cada componente con Maven en el workflow y se indica `sonar.java.binaries`, como indica la guía para Java analizado con el scanner genérico. Por eso no se modifica ningún `pom.xml`.
 
-`sonar-project.properties` (raíz del repositorio):
+`sonar-project.properties` (raíz del repositorio), **configuración inicial** (commit `0c8a531`):
 
 ```properties
 sonar.organization=sofia-pl
@@ -44,7 +44,21 @@ sonar.java.binaries=**/target/classes
 sonar.sourceEncoding=UTF-8
 ```
 
-`.github/workflows/sonar.yml`: se ejecuta en cada push a `main`, en cada Pull Request y manualmente (`workflow_dispatch`). Pasos: checkout con historial completo (`fetch-depth: 0`) → Java 21 (Temurin) → compilación de cada `componente*/` con Maven (necesaria porque el proyecto tiene código Java y el scanner genérico necesita `sonar.java.binaries`) → `SonarSource/sonarqube-scan-action` con `SONAR_TOKEN`.
+En la PR #2 se añadieron los tests del frontend y el envío de la cobertura, así que la **configuración final** queda:
+
+```properties
+sonar.organization=sofia-pl
+sonar.projectKey=Sofia-PL_GB05-cinASEE-Sofia
+sonar.projectName=GB05-cinASEE-Sofia
+sonar.sources=.
+sonar.tests=frontend-ui/tests
+sonar.exclusions=**/node_modules/**,**/dist/**,**/build/**,**/target/**,frontend-ui/tests/**,**/coverage/**
+sonar.java.binaries=**/target/classes
+sonar.javascript.lcov.reportPaths=frontend-ui/coverage/lcov.info
+sonar.sourceEncoding=UTF-8
+```
+
+`.github/workflows/sonar.yml`: se ejecuta en cada push a `main`, en cada Pull Request y manualmente (`workflow_dispatch`). Pasos (versión final): checkout con historial completo (`fetch-depth: 0`) → Java 21 (Temurin) → compilación de cada `componente*/` con Maven (necesaria porque el scanner genérico necesita `sonar.java.binaries`) → Node 22 → tests del frontend con cobertura (`npm ci --ignore-scripts` y `npm run test:coverage`, desde la PR #2) → borrado de `frontend-ui/node_modules` para analizar en las mismas condiciones que la línea base (desde la PR #6) → `SonarSource/sonarqube-scan-action` con `SONAR_TOKEN`. Todas las acciones están fijadas a su SHA completo (PR #6).
 
 Commit de configuración: `0c8a531` — "Integración de SonarCloud con GitHub Actions".
 
@@ -175,7 +189,7 @@ Proceso seguido para cada incidencia (guía, paso 9): incidencia de SonarCloud c
 - Los merges se hacen desde la web de GitHub con el correo de educación.
 - Las ramas `fix/sonar-*` no se borran tras el merge para mantener la trazabilidad.
 - Todos los commits desde la integración de SonarCloud tienen como autora a Sofia-PL (correo de la universidad). En los commits *Merge pull request #N* el *committer* que registra Git es `GitHub <noreply@github.com>`, porque los merges se hicieron desde la web de GitHub.
-- El Quality Gate de `main` (*Sonar way*) falla por dos condiciones del código nuevo que no forman parte de las incidencias elegidas: **Security Rating C** por la regla de GitHub Actions *Use full commit SHA hash for this dependency* en `sonar.yml`, y **Coverage 0 %** porque el frontend no tiene tests ni informe de cobertura (la guía indica que la cobertura es opcional y no impide la práctica). El objetivo de la práctica es que la mejora se vea en Activity, no un Quality Gate en verde.
+- Durante el proceso, el Quality Gate de `main` (*Sonar way*) estuvo en rojo por dos condiciones del código nuevo ajenas a las incidencias elegidas: **Security Rating C** (regla `githubactions:S7637` en `sonar.yml`) y **Coverage 0 %** (el frontend no tenía tests). Pasó a **Passed** con la PR #2 (tests con Vitest y envío de la cobertura) y la incidencia de `sonar.yml` se corrigió en la PR #6. El Quality Gate final de `main` es **Passed**.
 
 ## 5. Análisis final y evolución
 
