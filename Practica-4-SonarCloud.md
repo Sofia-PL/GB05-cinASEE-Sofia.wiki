@@ -128,7 +128,7 @@ Proceso seguido para cada incidencia (guía, paso 9): incidencia de SonarCloud c
 
 ### Incidencia 3 — Elemento interactivo no nativo (Code smell · Medium)
 
-- **Regla:** *Avoid non-native interactive elements* (accesibilidad)
+- **Regla:** `javascript:S6848` – *Avoid non-native interactive elements*(accesibilidad)
 - **Fichero:** `frontend-ui/src/paginas/admin/AdminSalasPage.jsx:370` (fondo del modal, `.admin-modal-backdrop`)
 - **Enlace:** https://sonarcloud.io/project/issues?id=Sofia-PL_GB05-cinASEE-Sofia&open=AaIT44u4P1pFIjiJ0uh0
 - **Rama:** `fix/sonar-interactivo-salas` · **Commit:** `81e7f5e` · **PR:** [#3](https://github.com/Sofia-PL/GB05-cinASEE-Sofia/pull/3)
@@ -185,7 +185,7 @@ Proceso seguido para cada incidencia (guía, paso 9): incidencia de SonarCloud c
 
 ### Notas del proceso
 
-- En la página del fork aparece "97 commits ahead / 96 behind Gwen-p/CinAsee:main". Es esperado: antes del primer análisis se reescribieron los mensajes de commit del fork (sin cambiar código ni autores), así que los hashes ya no coinciden con los del repositorio del grupo. Nunca se usa "Sync fork": el fork es independiente.
+- En la página del fork, GitHub indica que la rama va "ahead/behind" respecto a Gwen-p/CinAsee:main. Es esperado: antes del primer análisis se reescribieron los mensajes de commit del fork (sin cambiar código ni autores), así que los hashes ya no coinciden con los del repositorio del grupo. Nunca se usa "Sync fork": el fork es independiente.
 - Los merges se hacen desde la web de GitHub con el correo de educación.
 - Las ramas `fix/sonar-*` no se borran tras el merge para mantener la trazabilidad.
 - Todos los commits desde la integración de SonarCloud tienen como autora a Sofia-PL (correo de la universidad). En los commits *Merge pull request #N* el *committer* que registra Git es `GitHub <noreply@github.com>`, porque los merges se hicieron desde la web de GitHub.
@@ -201,7 +201,7 @@ Proceso seguido para cada incidencia (guía, paso 9): incidencia de SonarCloud c
 
 | Análisis | Commit | Total | Security | Reliability | Maintainability | Bugs / Vuln. / Smells |
 |---|---|---|---|---|---|---|
-| 25/11 18:29 (**baseline**) | `0c8a531` | 75 | 12 | 63 | 19 | 5 / 12 / 58 |
+| 25/11 19:29 (**baseline**) | `0c8a531` | 75 | 12 | 63 | 19 | 5 / 12 / 58 |
 | 29/11 (merge PR #1) | `2e10b5b` | 73 | 12 | 61 | 19 | 3 / 12 / 58 |
 | 29/11 (merge PR #2) | `be94655` | 92 | 11 | 81 | 19 | 23 / 11 / 58 |
 | 29/11 (merge PR #3) | `c56adab` | 91 | 11 | 80 | 18 | 23 / 11 / 57 |
