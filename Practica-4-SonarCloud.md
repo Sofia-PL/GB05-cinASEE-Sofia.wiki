@@ -1,6 +1,6 @@
-# Práctica 4 — Calidad del código con SonarCloud
+# Práctica 4 - Calidad del código con SonarCloud
 
-**Alumna:** Sofía (Sofia-PL) · **Grupo:** GB05 · **Asignatura:** Gestión de Proyectos Software
+**Alumna:** Sofía (Sofia-PL) - **Grupo:** GB05 - **Asignatura:** Gestión de Proyectos Software
 
 | | |
 |---|---|
@@ -24,7 +24,7 @@
 1. Login en SonarCloud con GitHub e importación de la organización **`sofia-pl`** (plan Free), dando acceso a la SonarQube Cloud GitHub App **solo** al fork.
 2. Importación del proyecto **`Sofia-PL_GB05-cinASEE-Sofia`**.
 3. **Automatic Analysis desactivado** (Administration → Analysis Method) y análisis con **GitHub Actions**.
-4. Token guardado como secreto **`SONAR_TOKEN`** del repositorio (Settings → Secrets and variables → Actions). Nunca se escribe en el código.
+4. Token guardado como secreto **`SONAR_TOKEN`** del repositorio (Settings - Secrets and variables - Actions). Nunca se escribe en el código.
 
 ![Analysis Method: análisis automático desactivado, análisis por CI](images/02_analysis-method.png)
 
@@ -58,9 +58,9 @@ sonar.javascript.lcov.reportPaths=frontend-ui/coverage/lcov.info
 sonar.sourceEncoding=UTF-8
 ```
 
-`.github/workflows/sonar.yml`: se ejecuta en cada push a `main`, en cada Pull Request y manualmente (`workflow_dispatch`). Pasos (versión final): checkout con historial completo (`fetch-depth: 0`) → Java 21 (Temurin) → compilación de cada `componente*/` con Maven (necesaria porque el scanner genérico necesita `sonar.java.binaries`) → Node 22 → tests del frontend con cobertura (`npm ci --ignore-scripts` y `npm run test:coverage`, desde la PR #2) → borrado de `frontend-ui/node_modules` para analizar en las mismas condiciones que la línea base (desde la PR #6) → `SonarSource/sonarqube-scan-action` con `SONAR_TOKEN`. Todas las acciones están fijadas a su SHA completo (PR #6).
+`.github/workflows/sonar.yml`: se ejecuta en cada push a `main`, en cada Pull Request y manualmente (`workflow_dispatch`). Pasos (versión final): checkout con historial completo (`fetch-depth: 0`) - Java 21 (Temurin) - compilación de cada `componente*/` con Maven (necesaria porque el scanner genérico necesita `sonar.java.binaries`) - Node 22 - tests del frontend con cobertura (`npm ci --ignore-scripts` y `npm run test:coverage`, desde la PR #2) - borrado de `frontend-ui/node_modules` para analizar en las mismas condiciones que la línea base (desde la PR #6) - `SonarSource/sonarqube-scan-action` con `SONAR_TOKEN`. Todas las acciones están fijadas a su SHA completo (PR #6).
 
-Commit de configuración: `0c8a531` — "Integración de SonarCloud con GitHub Actions".
+Commit de configuración: `0c8a531` - "Integración de SonarCloud con GitHub Actions".
 
 ## 3. Análisis inicial (línea base)
 
@@ -79,16 +79,16 @@ Primer análisis por GitHub Actions el 25/11/2026 a las 19:29 (commit `0c8a531`)
 
 ## 4. Incidencias resueltas
 
-Proceso seguido para cada incidencia (guía, paso 9): incidencia de SonarCloud como origen → rama `fix/sonar-...` desde `main` → corrección mínima → tests/build en local → commit descriptivo → Pull Request contra `main` **del fork** con regla, fichero/línea y enlace a la incidencia → análisis de SonarCloud en la PR con Quality Gate en verde → merge.
+Proceso seguido para cada incidencia (guía, paso 9): incidencia de SonarCloud como origen - rama `fix/sonar-...` desde `main` - corrección mínima - tests/build en local - commit descriptivo - Pull Request contra `main` **del fork** con regla, fichero/línea y enlace a la incidencia → análisis de SonarCloud en la PR con Quality Gate en verde - merge.
 
 | # | Incidencia SonarCloud | Tipo · Severidad | Fichero:línea | Rama | PR | Estado |
 |---|---|---|---|---|---|---|
-| 1 | 'd' is not modified in this loop (regla `javascript:S2189` – Loops should not be infinite) | Bug · Blocker | `frontend-ui/src/paginas/admin/AdminMetricasPage.jsx:42` | `fix/sonar-bucle-metricas` | [#1](https://github.com/Sofia-PL/GB05-cinASEE-Sofia/pull/1) | ✅ |
-| 2 | API Traversal via unsanitized user input | Vulnerability · Medium | `frontend-ui/src/api/http.js:69` | `fix/sonar-api-traversal-http` | [#2](https://github.com/Sofia-PL/GB05-cinASEE-Sofia/pull/2) | ✅ |
-| 3 | Avoid non-native interactive elements | Code smell · Medium | `frontend-ui/src/paginas/admin/AdminSalasPage.jsx:370` | `fix/sonar-interactivo-salas` | [#3](https://github.com/Sofia-PL/GB05-cinASEE-Sofia/pull/3) | ✅ |
-| 4 | A form label must be associated with a control | Code smell · Medium | `frontend-ui/src/paginas/admin/AdminSalasPage.jsx:381` | `fix/sonar-label-salas-381` | [#4](https://github.com/Sofia-PL/GB05-cinASEE-Sofia/pull/4) | ✅ |
-| 5 | A form label must be associated with a control | Code smell · Medium | `frontend-ui/src/paginas/admin/AdminSalasPage.jsx:408` | `fix/sonar-label-salas-408` | [#5](https://github.com/Sofia-PL/GB05-cinASEE-Sofia/pull/5) | ✅ |
-| 6 (extra) | Use full commit SHA hash for this dependency (`githubactions:S7637`) | Vulnerability · High | `.github/workflows/sonar.yml:51` | `ci/analisis-condiciones-baseline` | [#6](https://github.com/Sofia-PL/GB05-cinASEE-Sofia/pull/6) | ✅ |
+| 1 | 'd' is not modified in this loop (regla `javascript:S2189` – Loops should not be infinite) | Bug · Blocker | `frontend-ui/src/paginas/admin/AdminMetricasPage.jsx:42` | `fix/sonar-bucle-metricas` | [#1](https://github.com/Sofia-PL/GB05-cinASEE-Sofia/pull/1) | passed |
+| 2 | API Traversal via unsanitized user input | Vulnerability · Medium | `frontend-ui/src/api/http.js:69` | `fix/sonar-api-traversal-http` | [#2](https://github.com/Sofia-PL/GB05-cinASEE-Sofia/pull/2) | passed |
+| 3 | Avoid non-native interactive elements | Code smell · Medium | `frontend-ui/src/paginas/admin/AdminSalasPage.jsx:370` | `fix/sonar-interactivo-salas` | [#3](https://github.com/Sofia-PL/GB05-cinASEE-Sofia/pull/3) | passed |
+| 4 | A form label must be associated with a control | Code smell · Medium | `frontend-ui/src/paginas/admin/AdminSalasPage.jsx:381` | `fix/sonar-label-salas-381` | [#4](https://github.com/Sofia-PL/GB05-cinASEE-Sofia/pull/4) | passed |
+| 5 | A form label must be associated with a control | Code smell · Medium | `frontend-ui/src/paginas/admin/AdminSalasPage.jsx:408` | `fix/sonar-label-salas-408` | [#5](https://github.com/Sofia-PL/GB05-cinASEE-Sofia/pull/5) | passed |
+| 6 (extra) | Use full commit SHA hash for this dependency (`githubactions:S7637`) | Vulnerability · High | `.github/workflows/sonar.yml:51` | `ci/analisis-condiciones-baseline` | [#6](https://github.com/Sofia-PL/GB05-cinASEE-Sofia/pull/6) | passed |
 
 ![Pull requests fusionadas en el fork](images/05_prs-github.png)
 
