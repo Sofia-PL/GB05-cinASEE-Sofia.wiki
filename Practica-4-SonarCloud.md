@@ -1,7 +1,7 @@
 # Práctica 4 - Calidad del código con SonarCloud
 
 **Alumna:** Sofía (Sofia-PL) - **Grupo:** GB05 - **Asignatura:** Gestión de Proyectos Software
-
+Se analiza el proyecto de ASEE puesto a que el proyecto de GPS no contaba con suficientes incidencias para resolver todos los integrantes del grupo. 
 | | |
 |---|---|
 | Repositorio (fork público) | https://github.com/Sofia-PL/GB05-cinASEE-Sofia |
