@@ -23,7 +23,7 @@
 
 1. Login en SonarCloud con GitHub e importación de la organización **`sofia-pl`** (plan Free), dando acceso a la SonarQube Cloud GitHub App **solo** al fork.
 2. Importación del proyecto **`Sofia-PL_GB05-cinASEE-Sofia`**.
-3. **Automatic Analysis desactivado** (Administration → Analysis Method) y análisis con **GitHub Actions**.
+3. **Automatic Analysis desactivado** (Administration - Analysis Method) y análisis con **GitHub Actions**.
 4. Token guardado como secreto **`SONAR_TOKEN`** del repositorio (Settings - Secrets and variables - Actions). Nunca se escribe en el código.
 
 ![Analysis Method: análisis automático desactivado, análisis por CI](images/02_analysis-method.png)
@@ -79,7 +79,7 @@ Primer análisis por GitHub Actions el 25/11/2026 a las 19:29 (commit `0c8a531`)
 
 ## 4. Incidencias resueltas
 
-Proceso seguido para cada incidencia (guía, paso 9): incidencia de SonarCloud como origen - rama `fix/sonar-...` desde `main` - corrección mínima - tests/build en local - commit descriptivo - Pull Request contra `main` **del fork** con regla, fichero/línea y enlace a la incidencia → análisis de SonarCloud en la PR con Quality Gate en verde - merge.
+Proceso seguido para cada incidencia (guía, paso 9): incidencia de SonarCloud como origen - rama `fix/sonar-...` desde `main` - corrección mínima - tests/build en local - commit descriptivo - Pull Request contra `main` **del fork** con regla, fichero/línea y enlace a la incidencia - análisis de SonarCloud en la PR con Quality Gate en verde - merge.
 
 | # | Incidencia SonarCloud | Tipo · Severidad | Fichero:línea | Rama | PR | Estado |
 |---|---|---|---|---|---|---|
@@ -256,19 +256,12 @@ Además, la cobertura del frontend se sigue enviando a SonarCloud (el informe `l
 
 | Comprobación | Estado |
 |---|---|
-| Repositorio de GitHub público (fork de Gwen-p/CinAsee) y con el workflow y las PRs visibles | ✅ |
-| Proyecto de SonarCloud público y visible sin iniciar sesión | ✅ |
-| Actions: análisis inicial (`0c8a531`) y final (`b42cba2`) en verde (7 ejecuciones en `main`, todas *success*) | ✅ |
-| Al menos 5 PRs fusionadas, cada una enlazada a su incidencia de SonarCloud (PRs #1–#6, todas contra `main` del fork) | ✅ |
-| Las 6 incidencias elegidas aparecen como CLOSED · FIXED en SonarCloud | ✅ |
-| Activity refleja la mejora entre el primer y el último análisis (75 → 68) | ✅ |
-| Quality Gate de `main`: Passed (cobertura del código nuevo 84,6 %, duplicados 0 %, notas A) | ✅ |
-| Ningún token ni secreto propio en el repositorio (`SONAR_TOKEN` solo como `${{ secrets.SONAR_TOKEN }}`) | ✅ |
+| Repositorio de GitHub público (fork de Gwen-p/CinAsee) y con el workflow y las PRs visibles | passed |
+| Proyecto de SonarCloud público y visible sin iniciar sesión | passed |
+| Actions: análisis inicial (`0c8a531`) y final (`b42cba2`) en verde (7 ejecuciones en `main`, todas *success*) | passed |
+| Al menos 5 PRs fusionadas, cada una enlazada a su incidencia de SonarCloud (PRs #1–#6, todas contra `main` del fork) | passed |
+| Las 6 incidencias elegidas aparecen como CLOSED · FIXED en SonarCloud | passed |
+| Activity refleja la mejora entre el primer y el último análisis (75 → 68) | passed |
+| Quality Gate de `main`: Passed (cobertura del código nuevo 84,6 %, duplicados 0 %, notas A) | passed |
+| Ningún token ni secreto propio en el repositorio (`SONAR_TOKEN` solo como `${{ secrets.SONAR_TOKEN }}`) | passed |
 
-## 8. Entrega
-
-```
-Repositorio GitHub: https://github.com/Sofia-PL/GB05-cinASEE-Sofia
-Proyecto SonarCloud: https://sonarcloud.io/project/overview?id=Sofia-PL_GB05-cinASEE-Sofia
-Componente(s) analizado(s): proyecto completo (5 microservicios Spring Boot + frontend-ui). Incidencias corregidas en frontend-ui y en el workflow de CI.
-```
